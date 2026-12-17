@@ -1,4 +1,5 @@
-<img width="2206" height="877" alt="Screenshot 2026-12-17 231132" src="https://github.com/user-attachments/assets/aca9b00c-fcf9-4700-a57c-5d60b2c2528d" />
+<img width="1793" height="774" alt="Screenshot 2026-12-17 231851" src="https://github.com/user-attachments/assets/11916f57-aef8-4b06-82bd-0c3ffbea25fe" />
+<img width="1793" height="774" alt="Screenshot 2026-12-17 231844" src="https://github.com/user-attachments/assets/86d25c14-146f-4cf9-9632-e8ee77c9cc54" />
 
 # Google AI Studio: Minimal Layout & Instant Launcher
 
