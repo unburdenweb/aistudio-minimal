@@ -1,0 +1,692 @@
+html.tw-gemini-active:not(.tw-speed-mode),
+html.tw-gemini-active:not(.tw-speed-mode) body {
+  background: #f8fafd !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+@media (prefers-color-scheme: dark) {
+  html.tw-gemini-active:not(.tw-speed-mode),
+  html.tw-gemini-active:not(.tw-speed-mode) body {
+    background: #111318 !important;
+  }
+}
+html.tw-gemini-active:not(.tw-speed-mode):is(.dark-theme, [data-theme="dark"], :has(body.dark-theme)),
+html.tw-gemini-active:not(.tw-speed-mode):is(.dark-theme, [data-theme="dark"]) body,
+html.tw-gemini-active:not(.tw-speed-mode) body.dark-theme {
+  background: #111318 !important;
+}
+html.tw-gemini-active:not(.tw-speed-mode) :is(app-root, ms-app, [role="main"], ms-chunk-editor) {
+  background: transparent !important;
+}
+html.tw-gemini-active:not(.tw-speed-mode) :is(ms-omnibar, ms-navbar-v2, ms-right-side-panel, .sidebar-overlay) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) #tm-gemini-minimal-host {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+html:not(.tw-speed-mode) :is(.glue-cookie-notification-bar, [id^="glue-cookie-notification-bar"]) {
+  display: none !important;
+}
+html:not(.tw-easter-eggs) ms-frozen-lake-overlay,
+html:not(.tw-easter-eggs) ms-frozen-lake-overlay *,
+html:not(.tw-easter-eggs) .banana-easter-egg .modality-icon-hover {
+  display: none !important;
+  animation: none !important;
+  backdrop-filter: none !important;
+}
+html.tw-save-peeking .cdk-overlay-container:has(.mat-mdc-menu-panel),
+html.tw-save-peeking .cdk-overlay-container:has(.mat-mdc-menu-panel) *,
+html.tw-sysinst-peeking .cdk-overlay-container,
+html.tw-sysinst-peeking .cdk-overlay-container * {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+html.tw-sysinst-panel-peeking ms-right-side-panel {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+/* Typing & Reflow Isolation */
+ms-chat-turn { contain: layout style; }
+html:not(.tw-speed-mode) :is(ms-navbar-v2, ms-right-side-panel) { contain: style; }
+html:not(.tw-speed-mode) :is(ms-prompt-box, ms-prompt-box textarea) { transition: none !important; }
+html:is(.tw-history-2, .tw-history-3) :is(ms-thought-chunk, ms-agent-activity-steps),
+html:is(.tw-history-2, .tw-history-3) :is(ms-thought-chunk, ms-agent-activity-steps) * {
+  transition: none !important;
+  animation: none !important;
+}
+html.tw-history-1 :is(ms-items-scrollbar, ms-scroll-rail, ms-prompt-scrollbar),
+html.tw-history-3 div.chat-session-content .tw-prev-response-only :is(ms-thought-chunk, ms-agent-activity-steps),
+html.tw-pruned-active ms-scroll-rail,
+html.tw-pruned-active div.chat-session-content > div.chat-turn-exchange:not(:has(ms-chat-turn)),
+ms-hallucinations-disclaimer {
+  display: none !important;
+}
+
+/* Compact Switcher Clearance on Narrow Views */
+html.tw-switcher-visible.tw-switcher-compact:not(.tw-gemini-active):not(.tw-speed-mode) ms-prompt-box {
+  margin-left: var(--tw-prompt-shift, 36px) !important;
+  margin-right: 0 !important;
+  width: calc(100% - var(--tw-prompt-shift, 36px)) !important;
+  max-width: calc(100% - var(--tw-prompt-shift, 36px)) !important;
+  box-sizing: border-box !important;
+}
+
+/* Action Strip Cohesion, Stock + Big Copy Pill & Bottom Margin Cleanup */
+html:not(.tw-speed-mode) .turn-action-strip {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 0 !important;
+  margin: 2px 0 -2px -3px !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  color: color-mix(in srgb, var(--color-v3-text, currentColor) 58%, transparent) !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip :is(button, .ms-button-icon-symbol, .turn-action-strip-meta) {
+  color: inherit !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip button:hover {
+  color: var(--color-v3-text, #202124) !important;
+}
+html:not(.tw-speed-mode):is(.dark-theme, [data-theme="dark"]) .turn-action-strip button:hover,
+html:not(.tw-speed-mode) body.dark-theme .turn-action-strip button:hover {
+  color: var(--color-v3-text, #e8eaed) !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip ms-chat-turn-options,
+html:not(.tw-speed-mode) .turn-action-strip ms-chat-turn-options > div {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip :is(button.ms-button-icon, ms-chat-turn-options button):not(.turn-action-strip-meta):not(.response-feedback-button) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip :is(button.rerun-button, button[name="rerun-button"], button[aria-label*="rerun" i]) {
+  margin-right: 12px !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip :is(button.ms-button-icon, ms-chat-turn-options button) :is(.material-symbols-outlined, .ms-button-icon-symbol, svg) {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip button.rerun-button svg :is(path, circle, rect, polygon) {
+  fill: currentColor !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip .turn-action-strip-meta,
+html:not(.tw-speed-mode) .turn-action-strip .turn-action-strip-meta button {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex-shrink: 0 !important;
+  position: static !important;
+  margin: 0 0 0 4px !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  white-space: nowrap !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip .turn-action-strip-meta button {
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip button.tw-big-copy-btn {
+  order: 99 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  min-width: 74px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 0 0 10px !important;
+  padding: 0 13px 0 10px !important;
+  border-radius: 9999px !important;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent) !important;
+  background: color-mix(in srgb, currentColor 4%, transparent) !important;
+  color: inherit !important;
+  font: 500 12px/1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: 0.01em !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip button.tw-big-copy-btn:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent) !important;
+  border-color: color-mix(in srgb, currentColor 34%, transparent) !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip button.tw-big-copy-btn .tw-big-copy-icon {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+}
+html:not(.tw-speed-mode) .turn-action-strip :is(
+  button.response-feedback-button,
+  button[aria-label="Good response"],
+  button[aria-label="Bad response"],
+  .turn-action-strip-gap
+) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) ms-autoscroll-container {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html:not(.tw-speed-mode) div.chat-session-content {
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+}
+html:not(.tw-speed-mode) div.chat-session-content > :is(ms-chat-turn, div.chat-turn-exchange):last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Right Sidebar (210px) */
+html:not(.tw-speed-mode) ms-right-side-panel > .content-container,
+html:not(.tw-speed-mode) ms-right-side-panel > .content-container > ms-run-settings {
+  width: min(210px, 100vw) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper {
+  width: 100% !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper > .scrollable-area {
+  padding: 12px !important;
+  overflow: auto !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper,
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper > .scrollable-area,
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.settings-content, ms-prompt-run-settings, .field-group, .settings-item, .item-about, .item-description, .item-input-form-field) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) .title {
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+}
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  padding: 8px 14px !important;
+  margin: 0 !important;
+  gap: 0 !important;
+  border: 1px solid var(--color-v3-outline, #747775) !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--color-v3-text, #202124) !important;
+  text-align: center !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.18s ease;
+}
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) .title {
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 500 13px/18px Inter, sans-serif !important;
+  color: inherit !important;
+  text-align: center !important;
+}
+
+/* Model Picker Hover (Right Sidebar) */
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings > .settings-items-wrapper .model-selector-card {
+  border-color: color-mix(in srgb, currentColor 24%, transparent) !important;
+}
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings > .settings-items-wrapper .model-selector-card:hover {
+  background: color-mix(in srgb, currentColor 5%, transparent) !important;
+  border-color: color-mix(in srgb, currentColor 40%, transparent) !important;
+}
+
+/* System Instructions Loaded Subtle Glow (No LED) */
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.system-instructions-card, [data-test-system-instructions-card]).tw-sysinst-loaded {
+  background: #eef4fe !important;
+  border-color: #c2d7fa !important;
+  color: #1a73e8 !important;
+  box-shadow: 0 0 8px rgba(26, 115, 232, 0.12) !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.system-instructions-card, [data-test-system-instructions-card]).tw-sysinst-loaded:hover {
+  background: #e4eeff !important;
+  border-color: #aac7f8 !important;
+  box-shadow: 0 0 11px rgba(26, 115, 232, 0.18) !important;
+}
+html:not(.tw-speed-mode):is(.dark-theme, [data-theme="dark"]) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.system-instructions-card, [data-test-system-instructions-card]).tw-sysinst-loaded,
+html:not(.tw-speed-mode) body.dark-theme ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.system-instructions-card, [data-test-system-instructions-card]).tw-sysinst-loaded {
+  background: rgba(138, 180, 248, 0.12) !important;
+  border-color: rgba(138, 180, 248, 0.4) !important;
+  color: #a8c7fa !important;
+  box-shadow: 0 0 10px rgba(138, 180, 248, 0.15) !important;
+}
+
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) :is(.subtitle, .description) {
+  display: none !important;
+}
+html:not(.tw-speed-mode).tw-show-menus ms-right-side-panel ms-run-settings > .settings-items-wrapper :is(.model-selector-card, .system-instructions-card, [data-test-system-instructions-card]) :is(.subtitle, .description) {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+/* Left Sidebar (210px only when expanded) */
+html:not(.tw-speed-mode) ms-navbar-v2 {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+}
+html:not(.tw-speed-mode) ms-navbar-v2 > .nav-content.v3-left-nav.expanded {
+  width: min(210px, 100vw) !important;
+  min-width: 0 !important;
+  max-width: min(210px, 100vw) !important;
+  flex: 0 0 min(210px, 100vw) !important;
+  box-sizing: border-box !important;
+}
+html:not(.tw-speed-mode) ms-navbar-v2 > .nav-content.v3-left-nav.expanded :is(nav, ms-nav-items-main-v2, ms-nav-items-playground-v2, ms-playground-modality-nav) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+html:not(.tw-speed-mode) ms-navbar-v2 ms-nav-items-main-v2 {
+  padding-top: 12px !important;
+}
+
+/* Left & Right Menu Hiding (cleared via Alt + M) */
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-navbar-v2 :is(
+  .icon-button-row, ms-navbar-promo-card, ms-navbar-disclaimer, ms-nav-popover, .section-header, ms-nav-items-build-v2,
+  ms-nav-items-dashboard-v2, ms-nav-items-manage-v2,
+  button.playground-modality-item:not([data-modality="chat"]),
+  a[href*="api-keys"], a[href*="apikey"], a[href*="dashboard"], a[href*="/usage"], a[href*="/logs"], a[href*="/spend"], a[href*="/projects"],
+  a[href*="documentation"], a[href*="docs"]
+),
+html:not(.tw-speed-mode):not(.tw-show-menus) .cdk-overlay-container .cdk-overlay-pane:has(ms-nav-popover, [class*="nav-popover"]),
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-navbar-v2 ms-nav-items-main-v2 > a[href*="history"] ~ a,
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel .field-group:empty,
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel ms-run-settings .overlay-header :is(h2.header-label, ms-get-code-button, #resetSettingsBtn),
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel .field-group:has(ms-thinking-level-setting),
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel .field-group:has(> [data-test-id="advancedGroupHeader"], > .settings-group-header [aria-label="Expand or collapse advanced settings"]),
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-right-side-panel .field-group:has(> [data-test-id="toolsGroupHeader"], > .settings-group-header [aria-label="Expand or collapse tools"]) > :not(.settings-group-header):not(ms-browse-as-a-tool):not(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"]) {
+  display: none !important;
+}
+
+/* Account Switcher Popover Minimal Cleanup (cleared via Alt + M) */
+html:not(.tw-speed-mode):not(.tw-show-menus) .cdk-overlay-container .profile:has(.switch-account-button, .change-key-button) {
+  padding: 12px !important;
+  gap: 10px !important;
+}
+html:not(.tw-speed-mode):not(.tw-show-menus) .cdk-overlay-container .profile:has(.switch-account-button, .change-key-button) :is(.profile-card, .actions-section) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode):not(.tw-show-menus) .cdk-overlay-container .profile:has(.switch-account-button, .change-key-button) :is(
+  .change-key-button,
+  .manage-membership-button,
+  .signout-button,
+  .policy
+) {
+  display: none !important;
+}
+
+/* Top Toolbar Trims (Make this an app + Compare mode only) */
+html:not(.tw-speed-mode):not(.tw-show-menus) ms-playground-toolbar :is(button[aria-label="Make this an app"], button[data-test-compare], button.compare-button) {
+  display: none !important;
+}
+
+/* Prompt Box Trims (disabled on gemini-decision-1) */
+html:not(.tw-speed-mode):not(.tw-decision-mode) ms-prompt-box :is(
+  ms-paid-api-key-button,
+  ms-prompt-box-tools,
+  ms-prompt-box-tools > button[aria-label^="Open tools menu"],
+  ms-prompt-box-tools > button[dialoglabel="Tools menu"],
+  ms-prompt-box-tools > ms-horizontal-scroll.enabled-tool-container
+) {
+  display: none !important;
+}
+
+/* Grounding Sources & Search Suggestions Simple Collapse */
+html:not(.tw-speed-mode) :is(
+  ms-grounding-sources:not(:has(li.source-item)),
+  ms-search-entry-point:not(:has(a.chip)),
+  div:has(> ms-grounding-sources:only-child:not(:has(li.source-item))),
+  .search-entry-point:has(> ms-search-entry-point:only-child:not(:has(a.chip)))
+) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) :is(
+  div:has(> ms-grounding-sources:only-child:not([data-tw-open="1"])),
+  .search-entry-point:has(> ms-search-entry-point:only-child:not([data-tw-open="1"]))
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  vertical-align: middle !important;
+  margin: 6px 6px 2px 0 !important;
+}
+html:not(.tw-speed-mode) :is(
+  ms-grounding-sources:not([data-tw-open="1"]),
+  ms-grounding-sources:not([data-tw-open="1"]) ms-inline-source-row,
+  ms-search-entry-point:not([data-tw-open="1"])
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(ms-horizontal-scroll, .inline-chips, .inline-info),
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(.inline-row, .carousel-row) > :not(.inline-icon, .inline-logo) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(.inline-row, .carousel-row) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 11px 0 8px !important;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent) !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(.inline-row, .carousel-row):hover {
+  background: color-mix(in srgb, currentColor 7%, transparent) !important;
+  border-color: color-mix(in srgb, currentColor 32%, transparent) !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(.inline-icon, .inline-logo) {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode) ms-grounding-sources:not([data-tw-open="1"]) .inline-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  line-height: 16px !important;
+}
+html:not(.tw-speed-mode) ms-search-entry-point:not([data-tw-open="1"]) .inline-logo {
+  display: inline-block !important;
+  background-size: 16px 16px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point):not([data-tw-open="1"]) :is(.inline-row, .carousel-row)::after {
+  display: inline-flex !important;
+  align-items: center !important;
+  font: 500 12px/1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: 0.01em !important;
+  opacity: 0.86 !important;
+  white-space: nowrap !important;
+}
+html:not(.tw-speed-mode) ms-grounding-sources:not([data-tw-open="1"]) :is(.inline-row, .carousel-row)::after {
+  content: "Sources ›" !important;
+}
+html:not(.tw-speed-mode) ms-search-entry-point:not([data-tw-open="1"]) :is(.inline-row, .carousel-row)::after {
+  content: "Search ›" !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point)[data-tw-open="1"] :is(.inline-row, .carousel-row) {
+  display: flex !important;
+  align-items: center !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point)[data-tw-open="1"] ms-horizontal-scroll {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point)[data-tw-open="1"] :is(.inline-icon, .inline-logo) {
+  cursor: pointer !important;
+}
+html:not(.tw-speed-mode) :is(ms-grounding-sources, ms-search-entry-point)[data-tw-open="1"] :is(.inline-row, .carousel-row)::after {
+  content: "▾" !important;
+  flex-shrink: 0 !important;
+  font: 500 12px/1 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  padding: 2px 6px !important;
+  opacity: 0.68 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+/* Search & URL Context Stateful Buttons */
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) :is(.label-container, h3) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) :is(.wrapper, .settings-item) {
+  display: block !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) :is(.actions, .form-field-density--4, mat-slide-toggle, .mdc-form-field) {
+  display: block !important;
+  width: 100% !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"] {
+  display: flex !important;
+  position: relative !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--color-v3-outline, #747775) !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: var(--color-v3-text, #202124) !important;
+  font: 500 13px/18px Inter, sans-serif !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"] > * {
+  display: none !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"] button[role="switch"]::before {
+  content: "Google Search" !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel ms-browse-as-a-tool button[role="switch"]::before {
+  content: "URL context" !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"]::before,
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"]::after {
+  position: static !important;
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"]::after {
+  content: "Off" !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+  opacity: 0.7 !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"][aria-checked="true"] {
+  background: #e8f0fe !important;
+  color: #1a73e8 !important;
+  border-color: #d2e3fc !important;
+}
+html:not(.tw-speed-mode) ms-right-side-panel :is(ms-run-settings-slide-toggle[toggleclass="search-as-a-tool-toggle"], ms-browse-as-a-tool) button[role="switch"][aria-checked="true"]::after {
+  content: "On" !important;
+  opacity: 1 !important;
+}
+
+/* Center Empty-State Cleanup (chat models): strip backgrounds & show clickable model name cleanly */
+html:not(.tw-speed-mode) ms-model-empty-state {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+html:not(.tw-speed-mode) ms-model-empty-state :is(.empty-state__description, .starters, .empty-state__docs-link, .empty-state__showcase) {
+  display: none !important;
+}
+html:not(.tw-speed-mode) :is(
+  ms-zero-state,
+  ms-zero-state .main-content-container,
+  ms-payment-gate-view,
+  ms-model-empty-state,
+  ms-model-empty-state section.empty-state,
+  ms-model-empty-state .empty-state__heading
+),
+html:not(.tw-speed-mode) :is(
+  ms-zero-state,
+  ms-zero-state .main-content-container,
+  ms-payment-gate-view,
+  ms-model-empty-state,
+  ms-model-empty-state section.empty-state
+)::before,
+html:not(.tw-speed-mode) :is(
+  ms-zero-state,
+  ms-zero-state .main-content-container,
+  ms-payment-gate-view,
+  ms-model-empty-state,
+  ms-model-empty-state section.empty-state
+)::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+html:not(.tw-speed-mode) :is(
+  ms-zero-state,
+  ms-zero-state .main-content-container,
+  ms-payment-gate-view,
+  ms-model-empty-state,
+  ms-model-empty-state section.empty-state,
+  ms-model-empty-state .empty-state__heading
+) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+}
+html:not(.tw-speed-mode) ms-model-empty-state section.empty-state {
+  min-height: 200px !important;
+  padding: 24px !important;
+  margin: auto !important;
+}
+html:not(.tw-speed-mode) ms-model-empty-state.tw-has-clean-model #empty-state-heading {
+  display: none !important;
+}
+html:not(.tw-speed-mode) ms-model-empty-state #empty-state-heading,
+html:not(.tw-speed-mode) button.tw-center-model-name {
+  margin: 0 !important;
+  padding: 6px 14px !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  font: 400 26px/34px 'Google Sans', Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-v3-text, #3c4043) !important;
+  opacity: 0.78 !important;
+  text-align: center !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  transition: opacity 0.15s ease, background-color 0.15s ease !important;
+}
+html:not(.tw-speed-mode) button.tw-center-model-name {
+  display: inline-flex !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+html:not(.tw-speed-mode) button.tw-center-model-name:hover,
+html:not(.tw-speed-mode) button.tw-center-model-name:focus-visible {
+  opacity: 1 !important;
+  background: color-mix(in srgb, currentColor 6%, transparent) !important;
+  outline: none !important;
+}
+
+/* Speed Mode: skip chat DOM layout/paint completely; show only 1-line tail HUD, prompt bar, and Speed Off */
+html.tw-speed-mode :is(
+  ms-omnibar,
+  ms-navbar-v2,
+  ms-right-side-panel,
+  ms-items-scrollbar,
+  ms-prompt-scrollbar,
+  ms-scroll-rail,
+  ms-hallucinations-disclaimer,
+  ms-frozen-lake-overlay,
+  ms-thought-chunk,
+  ms-agent-activity-steps,
+  div.chat-session-content,
+  .sidebar-overlay,
+  .glue-cookie-notification-bar,
+  [id^="glue-cookie-notification-bar"]
+) {
+  display: none !important;
+}
+html.tw-speed-mode ms-autoscroll-container {
+  overflow: hidden !important;
+  contain: layout paint style !important;
+}
+html.tw-speed-mode ms-playground-toolbar {
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+html.tw-speed-mode ms-prompt-box .button-row-left {
+  display: none !important;
+}

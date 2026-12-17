@@ -1,0 +1,577 @@
+<!-- ais-newtab/popup.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      scrollbar-width: thin;
+      scrollbar-color: #b4ccf5 transparent;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #b4ccf5; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8ab4f8; }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 304px;
+      background: #f8fafd;
+      color: #202124;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e3e8ef;
+    }
+    .header-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .header-icon { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; }
+    .header-title { font-size: 13.5px; font-weight: 600; line-height: 18px; color: #1f1f1f; white-space: nowrap; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      padding: 3px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: #eef3fb;
+      border: 1px solid #dde6f5;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 8px;
+      background: transparent;
+      color: #5f6368;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab-btn:hover:not([aria-selected="true"]) { color: #202124; }
+    .tab-btn[aria-selected="true"] {
+      background: #ffffff;
+      color: #1a73e8;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.14);
+    }
+    .tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1a73e8;
+      display: none;
+    }
+    .tab-dot.is-active { display: inline-block; }
+    .tab-dot.is-star { background: #f59e0b; }
+
+    .tab-panel[hidden] { display: none !important; }
+
+    .section-label { margin: 0 0 7px; padding: 0 2px; color: #565b61d6; font-size: 11.5px; font-weight: 500; line-height: 15px; }
+    .group { margin-bottom: 12px; }
+    .group:last-of-type { margin-bottom: 0; }
+
+    .btn-text { display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0; }
+    .btn-title { font-size: 12.5px; font-weight: 500; line-height: 16px; }
+    .btn-hint { font-size: 11px; font-weight: 400; line-height: 14px; color: #5f6368; }
+    body.hide-hints .btn-hint { display: none; }
+
+    .switch-btn,
+    .pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin: 0 0 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+    .switch-btn:last-child,
+    .pill-btn:last-child { margin-bottom: 0; }
+
+    .switch-btn { border: 1px solid #c4c7c5; background: transparent; color: #202124; }
+    .switch-btn:hover { background: #f1f3f4; }
+    .switch-btn[aria-checked="true"] { background: #e8f0fe; color: #1a73e8; border-color: #d2e3fc; }
+    .switch-btn[aria-checked="true"]:hover { background: #dde8fc; }
+    .switch-btn[aria-checked="true"] .btn-hint { color: #1967d2; opacity: 0.8; }
+    .switch-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+    .switch-state { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; opacity: 0.7; flex-shrink: 0; }
+    .switch-btn[aria-checked="true"] .switch-state { opacity: 1; }
+
+    .pill-btn { border: 1px solid #dadce0; background: #fff; color: #3c4043; box-shadow: 0 1px 2px rgba(60, 64, 67, 0.05); }
+    .pill-btn:hover { background: #f1f3f4; border-color: #c4c7c5; color: #1f1f1f; }
+    .kbd { font-size: 10.5px; color: #5f6368; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+
+    .setup-card[hidden] { display: none !important; }
+    .setup-card {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #eef4fe;
+      border: 1px solid #d2e3fc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setup-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .setup-title { font-size: 12px; font-weight: 600; line-height: 16px; color: #1a73e8; }
+    .setup-desc { font-size: 11px; line-height: 14px; color: #444746; margin-top: 2px; }
+    .setup-close {
+      border: none;
+      background: transparent;
+      color: #5f6368;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .setup-close:hover { color: #202124; }
+    .setup-btn {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      border: 1px solid #c6dafc;
+      background: #fff;
+      color: #1a73e8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 14px;
+      cursor: pointer;
+    }
+    .setup-btn:hover { background: #f8fbff; }
+
+    .footer { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .hint-toggle { padding: 2px 4px; border: none; background: transparent; color: #5f6368; font-family: inherit; font-size: 11px; line-height: 14px; cursor: pointer; }
+    .hint-toggle:hover { color: #202124; text-decoration: underline; }
+
+    .sysinst-box[hidden] { display: none !important; }
+    .sysinst-box {
+      margin: -2px 0 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #d2e3fc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sysinst-input {
+      width: 100%;
+      min-height: 64px;
+      max-height: 180px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d5dde9;
+      background: #f8fafd;
+      color: #202124;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 15px;
+      resize: vertical;
+      outline: none;
+    }
+    .sysinst-input:focus { border-color: #1a73e8; background: #ffffff; }
+    .sysinst-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #5f6368;
+    }
+
+    /* Sessions Tab */
+    .live-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #dce5f4;
+      font-size: 11.5px;
+    }
+    .live-strip.is-tracking {
+      background: #eef4fe;
+      border-color: #c6dafc;
+    }
+    .live-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9aa0a6;
+      flex-shrink: 0;
+    }
+    .live-strip.is-tracking .live-dot { background: #1e8e3e; }
+    .live-name {
+      font-weight: 500;
+      color: #5f6368;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-strip.is-tracking .live-name {
+      color: #1f1f1f;
+      font-weight: 600;
+    }
+    .live-clock {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #1a73e8;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sort-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding: 2px;
+      border-radius: 8px;
+      background: #eef3fb;
+      border: 1px solid #dde6f5;
+      flex: 1;
+    }
+    .sort-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 4px 6px;
+      background: transparent;
+      color: #5f6368;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sort-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: #1a73e8;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.12);
+    }
+
+    .xs-btn {
+      border: 1px solid #dce3ee;
+      background: #fff;
+      color: #5f6368;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .xs-btn:hover:not(:disabled) { background: #f1f3f4; color: #202124; }
+    .xs-btn:disabled { opacity: 0.45; cursor: default; }
+    .xs-btn.is-on {
+      background: #e8f0fe;
+      border-color: #c6dafc;
+      color: #1a73e8;
+      font-weight: 600;
+    }
+    .xs-btn.is-gold {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+      border: 1px solid #d5dde9;
+      background: #ffffff;
+      color: #202124;
+      font-family: inherit;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #1a73e8; }
+    .search-input[hidden] { display: none !important; }
+
+    .session-list {
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .session-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e3e9f3;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .session-row:hover { background: #f4f8fe; border-color: #c6dafc; }
+    .session-row.is-active { border-color: #8ab4f8; background: #eef4fe; }
+    .session-row.is-qualified { border-color: #f6d57a; }
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: #bdc1c6;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .star-btn:hover { color: #f59e0b; }
+    .star-btn.is-on { color: #f59e0b; }
+    .row-main {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .row-title-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .row-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #202124;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      color: #5f6368;
+      font-variant-numeric: tabular-nums;
+    }
+    .row-time { font-weight: 600; color: #3c4043; }
+    .session-row.is-active .row-time { color: #1a73e8; }
+    .session-row.is-qualified .row-time { color: #b45309; }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: #9aa0a6;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      opacity: 0;
+      flex-shrink: 0;
+      transition: opacity 0.12s ease, color 0.12s ease;
+    }
+    .session-row:hover .del-btn,
+    .del-btn:focus-visible { opacity: 1; }
+    .del-btn:hover { color: #d93025; }
+    .list-empty {
+      padding: 16px 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #5f6368;
+    }
+    .sessions-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e3e8ef;
+    }
+    .sessions-count { font-size: 11px; color: #5f6368; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-brand">
+      <img class="header-icon" src="icon32.png" width="18" height="18" alt="">
+      <span class="header-title">AI Studio Minimal</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn" id="tabSettingsBtn" role="tab" aria-selected="true" aria-controls="panelSettings">Settings</button>
+    <button type="button" class="tab-btn" id="tabSessionsBtn" role="tab" aria-selected="false" aria-controls="panelSessions">
+      <span>Sessions</span>
+      <span class="tab-dot" id="sessionsLiveDot"></span>
+    </button>
+  </div>
+
+  <div class="tab-panel" id="panelSettings" role="tabpanel">
+    <div class="group">
+      <div class="section-label">New Tab &amp; Launcher</div>
+      <button type="button" class="switch-btn" id="newTabLauncherToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">New Tab launcher</span><span class="btn-hint">Show minimal prompt bar on New Tab</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="directOverlayToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Direct-nav overlay</span><span class="btn-hint">Minimal launcher on AI Studio load</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="newTabFocusToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">New Tab focus</span><span class="btn-hint">Cursor starts in prompt bar</span></span>
+        <span class="switch-state">Prompt</span>
+      </button>
+      <button type="button" class="switch-btn" id="prewarmToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Pre-warm New Tab</span><span class="btn-hint">Background-load AI Studio for instant send</span></span>
+        <span class="switch-state">On</span>
+      </button>
+    </div>
+
+    <div class="group">
+      <div class="section-label">AI Studio</div>
+      <button type="button" class="switch-btn" id="autoExpandThinkingToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Auto-expand thinking</span><span class="btn-hint">Expand thought blocks automatically</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="autoCloseCodeblocksToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Auto-close codeblocks</span><span class="btn-hint">Collapse code blocks automatically</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="codeblockPasteToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Codeblock paste</span><span class="btn-hint">Ctrl+Shift+V wraps paste in fences</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="sidebarCollapseToggle" role="switch" aria-checked="true">
+        <span class="btn-text"><span class="btn-title">Sidebar Click to Collapse</span><span class="btn-hint">Click sidebar or double-click whitespace</span></span>
+        <span class="switch-state">On</span>
+      </button>
+      <button type="button" class="switch-btn" id="autoSysInstToggle" role="switch" aria-checked="false">
+        <span class="btn-text"><span class="btn-title">Auto system instructions</span><span class="btn-hint">Drop saved text into new chats</span></span>
+        <span class="switch-state">Off</span>
+      </button>
+      <div class="sysinst-box" id="sysInstBox" hidden>
+        <textarea class="sysinst-input" id="sysInstInput" rows="4" placeholder="Paste system instructions to auto-insert on new chats..."></textarea>
+        <div class="sysinst-meta">
+          <span id="sysInstStatus">Saved</span>
+          <button type="button" class="xs-btn" id="sysInstClearBtn">Clear</button>
+        </div>
+      </div>
+      <button type="button" class="switch-btn" id="easterEggsToggle" role="switch" aria-checked="false">
+        <span class="btn-text"><span class="btn-title">Easter eggs</span><span class="btn-hint">Show seasonal &amp; UI easter eggs</span></span>
+        <span class="switch-state">Off</span>
+      </button>
+    </div>
+
+    <div class="group">
+      <div class="section-label">Optional Permissions</div>
+      <button type="button" class="switch-btn" id="accountSwitcherToggle" role="switch" aria-checked="false">
+        <span class="btn-text"><span class="btn-title">Account switcher</span><span class="btn-hint">Pill switcher (asks accounts.google.com)</span></span>
+        <span class="switch-state">Off</span>
+      </button>
+      <button type="button" class="switch-btn" id="googleRedirectToggle" role="switch" aria-checked="false">
+        <span class="btn-text"><span class="btn-title">Skip Google redirects</span><span class="btn-hint">Bypass /url pages (asks www.google.com)</span></span>
+        <span class="switch-state">Off</span>
+      </button>
+    </div>
+
+    <div class="group">
+      <div class="section-label">Actions</div>
+      <button type="button" class="pill-btn" id="openLauncher">
+        <span class="btn-text"><span class="btn-title">Open Launcher</span><span class="btn-hint">Focused prompt bar in a new tab</span></span>
+        <span class="kbd">Alt+G</span>
+      </button>
+      <button type="button" class="pill-btn" id="toggleMenus">
+        <span class="btn-text"><span class="btn-title">Toggle Side Menus</span><span class="btn-hint">Show/hide trimmed nav &amp; settings</span></span>
+        <span class="kbd">Alt+M</span>
+      </button>
+    </div>
+
+    <div class="setup-card" id="footerGuideCard">
+      <div class="setup-top">
+        <div>
+          <div class="setup-title">Hide New Tab footer</div>
+          <div class="setup-desc">Remove the browser bar shown at the bottom of New Tab.</div>
+        </div>
+        <button type="button" class="setup-close" id="dismissFooterGuide" title="Done">×</button>
+      </div>
+      <button type="button" class="setup-btn" id="showFooterGuide">Show guide</button>
+    </div>
+
+    <div class="footer">
+      <button type="button" class="hint-toggle" id="toggleHints">Hide hints</button>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panelSessions" role="tabpanel" hidden>
+    <div class="live-strip" id="liveStrip">
+      <div class="live-left">
+        <span class="live-dot"></span>
+        <span class="live-name" id="liveName">Not on a saved prompt</span>
+      </div>
+      <span class="live-clock" id="liveClock" hidden>00:00</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="sort-seg" id="sortSeg">
+        <button type="button" class="sort-btn" data-sort="important" aria-pressed="true" title="Starred first, then most active time and visits">Important</button>
+        <button type="button" class="sort-btn" data-sort="time" aria-pressed="false" title="Longest total time">Time</button>
+        <button type="button" class="sort-btn" data-sort="recent" aria-pressed="false" title="Most recently active">Recent</button>
+      </div>
+      <button type="button" class="xs-btn" id="filterStarBtn" title="Show starred only">★</button>
+      <button type="button" class="xs-btn" id="clearUnmarkedBtn" title="Clear unstarred sessions">Clear</button>
+    </div>
+
+    <input type="search" class="search-input" id="sessionSearch" placeholder="Search prompts..." hidden>
+    <div class="session-list" id="sessionList"></div>
+
+    <div class="sessions-foot">
+      <span class="sessions-count" id="sessionsCountLabel">0 prompts</span>
+      <button type="button" class="xs-btn" id="autoMarkBtn" title="Automatically star prompts after 30 active minutes">Auto ★ 30m: On</button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

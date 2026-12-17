@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icon32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icon16.png">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="center" id="center">
+    <h1>What should we focus on?</h1>
+
+    <div class="capsule" id="capsule">
+      <textarea id="prompt" rows="1" autofocus placeholder="Ask Gemini..."></textarea>
+    </div>
+
+    <div class="overlay-pills" id="overlayPills">
+      <button type="button" class="sysinst-pill" id="sysInstPill" tabindex="-1" title="Remove system instructions for this chat" hidden>
+        <span class="sysinst-pill-label">System instructions</span>
+        <span class="sysinst-pill-x" aria-hidden="true">×</span>
+      </button>
+
+      <button type="button" class="model-pill" id="modelPill" tabindex="-1" title="Choose model" hidden>
+        <span class="model-pill-dot"></span>
+        <span class="model-pill-name" id="modelPillName"></span>
+      </button>
+    </div>
+
+    <div class="attachments" id="attachments" hidden></div>
+  </div>
+
+  <div class="ntp-guide" id="ntpGuide" hidden>
+    <div class="ntp-guide-card">
+      <div class="ntp-guide-text">
+        <strong>Hide this bottom bar</strong>
+        <span>Click <b>Customize</b> below &rarr; <b>Footer</b> &rarr; turn off <b>Show footer on new tab page</b>.</span>
+      </div>
+      <button type="button" class="ntp-guide-done" id="ntpGuideDone">Done</button>
+    </div>
+    <svg class="ntp-guide-arrow" viewBox="0 0 38 32" aria-hidden="true">
+      <path d="M8 2 C20 4, 28 14, 28 28 M22 22 L28 29 L34 22" />
+    </svg>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="launcher.js"></script>
+  <script src="account-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Google AI Studio: Minimal Layout & Instant Launcher",
+  "version": "4.0.0",
+  "description": "Instant local New Tab launcher with background pre-warming, minimal AI Studio layout, model switcher, turn pruner, and optional vertical account switcher.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["storage", "tabs", "scripting", "alarms"],
+  "host_permissions": ["https://aistudio.google.com/*"],
+  "optional_host_permissions": ["https://accounts.google.com/*", "https://www.google.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["bliss.jpg"],
+      "matches": ["https://aistudio.google.com/*"]
+    }
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Studio Minimal",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "chrome_url_overrides": { "newtab": "launcher.html" },
+  "commands": {
+    "open-launcher": {
+      "suggested_key": { "default": "Alt+G", "mac": "Alt+G" },
+      "description": "Open AI Studio Instant Launcher"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://aistudio.google.com/*"],
+      "js": ["route-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://aistudio.google.com/*"],
+      "css": ["aistudio.css"],
+      "js": ["shared.js", "aistudio.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://aistudio.google.com/*"],
+      "js": ["pruner.js", "account-switcher.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
