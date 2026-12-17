@@ -1,3 +1,5 @@
+<img width="2206" height="877" alt="Screenshot 2026-12-17 231132" src="https://github.com/user-attachments/assets/aca9b00c-fcf9-4700-a57c-5d60b2c2528d" />
+
 # Google AI Studio: Minimal Layout & Instant Launcher
 
 Chrome extension that adds a minimal New Tab launcher and cleans up the Google AI Studio UI.
